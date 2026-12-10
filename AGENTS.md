@@ -87,6 +87,16 @@ mkdocs build --strict         # PR を出す前に必ず通す
 - 回答が来るまで、マージ・リリース・方針変更など承認が必要な操作は実行しない。
 - 回答は Issue に「質疑記録」として残す。形式は `docs/development.md` を参照。
 
+## Docker
+
+イメージとビルドキャッシュを溜めない。手順の正本は `docs/docker-operations.md`。
+
+- ビルドは `docker build --no-cache --pull`（compose は `docker compose build --no-cache --pull`）。
+- 実行は `docker run --rm`。compose の終了は `docker compose down --rmi local --remove-orphans`。
+- タグを増やさず同じタグを上書きする。残す版はレジストリに push する。データは bind mount に置く。
+- 作業で作ったイメージは区切りで消す。`docker image prune` / `builder prune` / `volume prune` など
+  まとめて消すコマンドは、ファイルの削除と同じく選択肢方式で確認してから実行する。
+
 ## やってはいけないこと
 
 - `main` / `develop` への直接 push、force push。
