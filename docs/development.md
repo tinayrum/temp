@@ -198,6 +198,9 @@ PR のレビュアーには GitHub Copilot を設定する。実装は Claude Co
 - 自動で付ける：GitHub の個人設定（Settings → Copilot）で「Automatic Copilot code review」を Enabled にする。
   自分が作成する PR すべてに Copilot のレビューが付く。
 - 手で付ける：PR の Reviewers で Copilot を選ぶ。
+- レビューは PR を立ち上げたとき（下書きの PR は、レビュー可能にしたとき）の 1 回だけにする。
+  指摘への修正を push しても、再レビューは依頼しない。修正は、手元の検証と CI で確かめる。
+- GitHub の個人設定（Copilot settings → Code review）の「Review new pushes」はオフにする。オンだと、push のたびに自動で再レビューされる。
 - Copilot のレビューはコメントだけで、承認にはならない。マージの可否は G2 で人間が決める。
 - 指摘には、修正するか、修正しない理由を返信するかのどちらかで対応し、作業報告に結果を書く。
 - レビューの観点は `.github/copilot-instructions.md` に書く。
