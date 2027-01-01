@@ -67,6 +67,7 @@ mkdocs build --strict         # PR を出す前に必ず通す
 - 関連 Issue を `Closes #<番号>` で紐づける。
 - Issue テンプレートは task（Claude Code 実行用）/ bug_report / feature_request / docs_update / chore / hotfix / release を用意している。
 - PR 本文の「作業報告」「承認記録」を埋める。
+- GitHub Copilot のレビューは、PR を立ち上げたときの 1 回だけ。指摘への修正に、再レビューは依頼しない（`docs/development.md` の「レビュー」）。
 
 ## エージェントの作業手順
 
